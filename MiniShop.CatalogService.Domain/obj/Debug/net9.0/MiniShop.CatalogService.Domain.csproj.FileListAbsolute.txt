@@ -1,0 +1,11 @@
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\bin\Debug\net9.0\MiniShop.CatalogService.Domain.deps.json
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\bin\Debug\net9.0\MiniShop.CatalogService.Domain.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\bin\Debug\net9.0\MiniShop.CatalogService.Domain.pdb
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\MiniShop.CatalogService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\MiniShop.CatalogService.Domain.AssemblyInfoInputs.cache
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\MiniShop.CatalogService.Domain.AssemblyInfo.cs
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\MiniShop.CatalogService.Domain.csproj.CoreCompileInputs.cache
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\MiniShop.CatalogService.Domain.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\refint\MiniShop.CatalogService.Domain.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\MiniShop.CatalogService.Domain.pdb
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Domain\obj\Debug\net9.0\ref\MiniShop.CatalogService.Domain.dll

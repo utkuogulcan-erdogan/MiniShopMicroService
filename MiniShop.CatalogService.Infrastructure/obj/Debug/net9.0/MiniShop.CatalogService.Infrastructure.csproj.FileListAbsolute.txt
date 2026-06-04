@@ -1,0 +1,17 @@
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Infrastructure.deps.json
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Infrastructure.runtimeconfig.json
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Infrastructure.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Infrastructure.pdb
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Domain.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Domain.pdb
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.csproj.AssemblyReference.cache
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.AssemblyInfoInputs.cache
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.AssemblyInfo.cs
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.DBE00D11.Up2Date
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\refint\MiniShop.CatalogService.Infrastructure.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.pdb
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.genruntimeconfig.cache
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\ref\MiniShop.CatalogService.Infrastructure.dll
