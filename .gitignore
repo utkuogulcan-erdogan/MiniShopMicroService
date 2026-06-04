@@ -1,0 +1,70 @@
+## .NET / C# gitignore
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# MSBuild
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Visual Studio
+.vs/
+*.rsuser
+*.vsp
+*.vspx
+*.sap
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Entity Framework migrations snapshot (keep .cs migrations, ignore designer if needed)
+# Uncomment below if you want to ignore EF snapshots:
+# **/Migrations/*ModelSnapshot.cs
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rider/IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Web publish
+*.Publish.xml
+*.pubxml
+*.publishproj
+
+# dotnet tools
+.config/dotnet-tools.json
