@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Business.Abstract;
+using Business.Abstract.Repositories;
 using Domain.Entities;
-using Domain.Repositories;
 
 namespace Business.Concrete;
 

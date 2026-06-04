@@ -15,3 +15,6 @@ D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debu
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.pdb
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.genruntimeconfig.cache
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\ref\MiniShop.CatalogService.Infrastructure.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Business.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\bin\Debug\net9.0\MiniShop.CatalogService.Business.pdb
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Infrastructure\obj\Debug\net9.0\MiniShop.CatalogService.Infrastructure.sourcelink.json

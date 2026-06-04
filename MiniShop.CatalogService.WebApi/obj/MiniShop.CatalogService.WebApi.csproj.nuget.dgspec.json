@@ -166,6 +166,9 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
+              "D:\\Users\\26100042\\Files\\MiniShop\\MiniShop.CatalogService.Business\\MiniShop.CatalogService.Business.csproj": {
+                "projectPath": "D:\\Users\\26100042\\Files\\MiniShop\\MiniShop.CatalogService.Business\\MiniShop.CatalogService.Business.csproj"
+              },
               "D:\\Users\\26100042\\Files\\MiniShop\\MiniShop.CatalogService.Domain\\MiniShop.CatalogService.Domain.csproj": {
                 "projectPath": "D:\\Users\\26100042\\Files\\MiniShop\\MiniShop.CatalogService.Domain\\MiniShop.CatalogService.Domain.csproj"
               }

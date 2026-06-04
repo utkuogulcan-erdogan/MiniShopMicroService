@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Domain.Repositories;
+namespace Business.Abstract.Repositories;
 
 public interface IProductRepository : IEntityRepository<Product>
 {

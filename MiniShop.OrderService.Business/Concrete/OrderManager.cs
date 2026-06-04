@@ -1,5 +1,5 @@
+using Business.Abstract.Repositories;
 using Domain.Entities;
-using Domain.Repositories;
 using MiniShop.OrderService.Business.Abstract;
 
 namespace MiniShop.OrderService.Business.Concrete;

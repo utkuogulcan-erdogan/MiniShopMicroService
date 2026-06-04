@@ -1,7 +1,6 @@
 ﻿using Domain.Entities;
-using MiniShop.OrderService.Domain.Repositories;
 
-namespace Domain.Repositories;
+namespace Business.Abstract.Repositories;
 
 public interface IOrderRepository : IEntityRepository<Order>
 {

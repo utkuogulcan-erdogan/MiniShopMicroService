@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Domain.Repositories;
+namespace Business.Abstract.Repositories;
 
 public interface IEntityRepository<T> where T : class, IEntity, new()
 {

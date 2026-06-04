@@ -285,3 +285,4 @@ D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.WebApi\bin\Debug\net9.0\t
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.WebApi\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.WebApi\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.WebApi\bin\Debug\net9.0\runtimes\win\lib\net8.0\System.Windows.Extensions.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.WebApi\obj\Debug\net9.0\MiniShop.OrderService.WebApi.sourcelink.json

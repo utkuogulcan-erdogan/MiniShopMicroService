@@ -1,9 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net9.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <RootNamespace>Infrastructure</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -16,7 +17,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\MiniShop.OrderService.Business\MiniShop.OrderService.Business.csproj" />
       <ProjectReference Include="..\MiniShop.OrderService.Domain\MiniShop.OrderService.Domain.csproj" />
     </ItemGroup>
 
 </Project>
+

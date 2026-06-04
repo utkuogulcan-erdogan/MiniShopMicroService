@@ -1,4 +1,4 @@
-using Domain.Repositories;
+using Business.Abstract.Repositories;
 using Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using MiniShop.OrderService.Business.Abstract;

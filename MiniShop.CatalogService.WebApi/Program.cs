@@ -1,6 +1,6 @@
 using Business.Abstract;
+using Business.Abstract.Repositories;
 using Business.Concrete;
-using Domain.Repositories;
 using Infrastructure.Persistence;
 using Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;

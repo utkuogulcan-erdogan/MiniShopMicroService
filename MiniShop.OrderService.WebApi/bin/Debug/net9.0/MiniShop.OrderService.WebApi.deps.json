@@ -2306,6 +2306,7 @@
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "9.0.16",
           "Microsoft.EntityFrameworkCore.SqlServer": "9.0.16",
+          "MiniShop.OrderService.Business": "1.0.0",
           "MiniShop.OrderService.Domain": "1.0.0"
         },
         "runtime": {

@@ -1,5 +1,5 @@
+using Business.Abstract.Repositories;
 using Domain.Entities;
-using Domain.Repositories;
 using Infrastructure.Persistence.EntityFramework;
 using MiniShop.OrderService.Infrastructure.Persistence;
 

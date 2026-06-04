@@ -15,3 +15,6 @@ D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\obj\Debug\
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\bin\Debug\net9.0\MiniShop.OrderService.Domain.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\bin\Debug\net9.0\MiniShop.OrderService.Domain.pdb
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\obj\Debug\net9.0\MiniShop.289E10EE.Up2Date
+D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\obj\Debug\net9.0\MiniShop.OrderService.Infrastructure.sourcelink.json
+D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\bin\Debug\net9.0\MiniShop.OrderService.Business.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Infrastructure\bin\Debug\net9.0\MiniShop.OrderService.Business.pdb

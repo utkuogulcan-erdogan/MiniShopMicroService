@@ -1,4 +1,4 @@
-﻿using Domain.Repositories;
+﻿using Business.Abstract.Repositories;
 using Domain.Entities;
 using Infrastructure.Persistence.EntityFramework;
 

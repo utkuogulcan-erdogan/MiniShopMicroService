@@ -9,3 +9,4 @@ D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Domain\obj\Debug\net9.0\M
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Domain\obj\Debug\net9.0\refint\MiniShop.OrderService.Domain.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Domain\obj\Debug\net9.0\MiniShop.OrderService.Domain.pdb
 D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Domain\obj\Debug\net9.0\ref\MiniShop.OrderService.Domain.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.OrderService.Domain\obj\Debug\net9.0\MiniShop.OrderService.Domain.sourcelink.json

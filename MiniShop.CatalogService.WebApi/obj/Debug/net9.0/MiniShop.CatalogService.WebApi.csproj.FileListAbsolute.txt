@@ -285,3 +285,4 @@ D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.WebApi\bin\Debug\net9.0
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.WebApi\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.WebApi\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.WebApi\obj\Debug\net9.0\MiniShop.CatalogService.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.WebApi\obj\Debug\net9.0\MiniShop.CatalogService.WebApi.sourcelink.json

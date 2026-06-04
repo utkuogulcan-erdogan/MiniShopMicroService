@@ -1,7 +1,6 @@
-﻿using Domain.Repositories;
+﻿using Business.Abstract.Repositories;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using MiniShop.OrderService.Domain.Repositories;
 
 namespace Infrastructure.Persistence.EntityFramework;
 

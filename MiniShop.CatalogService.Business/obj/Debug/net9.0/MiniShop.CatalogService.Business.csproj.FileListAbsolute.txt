@@ -13,3 +13,4 @@ D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Business\obj\Debug\net9
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Business\obj\Debug\net9.0\refint\MiniShop.CatalogService.Business.dll
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Business\obj\Debug\net9.0\MiniShop.CatalogService.Business.pdb
 D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Business\obj\Debug\net9.0\ref\MiniShop.CatalogService.Business.dll
+D:\Users\26100042\Files\MiniShop\MiniShop.CatalogService.Business\obj\Debug\net9.0\MiniShop.CatalogService.Business.sourcelink.json

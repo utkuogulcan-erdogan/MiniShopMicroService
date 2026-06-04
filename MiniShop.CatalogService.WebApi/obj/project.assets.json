@@ -3206,6 +3206,7 @@
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "9.0.16",
           "Microsoft.EntityFrameworkCore.SqlServer": "9.0.16",
+          "MiniShop.CatalogService.Business": "1.0.0",
           "MiniShop.CatalogService.Domain": "1.0.0"
         },
         "compile": {
