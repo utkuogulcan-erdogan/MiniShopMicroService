@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniShop.CatalogService.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9cc170b61c7f66f1201aa13ec21d34e332056309")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+377855598f48fdca2ba2ebaa6838a6959f4bfdfe")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniShop.CatalogService.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniShop.CatalogService.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
