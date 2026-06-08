@@ -1,12 +1,28 @@
-﻿using Business.Abstract.Repositories;
+﻿using Business.Abstract.Queries;
+using Business.Abstract.Repositories;
+using Business.DTO_s;
 using Domain.Entities;
 using Infrastructure.Persistence.EntityFramework;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence.Repositories;
 
-public class ProductRepository : EfEntityRepositoryBase<Product, MiniShopCatalogContext>,IProductRepository
+public class ProductRepository : EfEntityRepositoryBase<Product, MiniShopCatalogContext>, IProductRepository,
+    IProductDisplayQueries
 {
-public ProductRepository(MiniShopCatalogContext dbContext) : base(dbContext)
-{
-}
+    public ProductRepository(MiniShopCatalogContext dbContext) : base(dbContext)
+    {
+    }
+
+    public async Task<IEnumerable<ProductDisplayDto>> GetAllProductsAsync()
+    {
+        return await _context.Products.Select(
+            p => new ProductDisplayDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                Stock = p.Stock
+            }).ToListAsync();
+    }
 }

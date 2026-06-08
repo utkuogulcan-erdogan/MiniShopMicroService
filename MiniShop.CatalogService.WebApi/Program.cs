@@ -1,5 +1,6 @@
-using Business.Abstract;
+using Business.Abstract.Queries;
 using Business.Abstract.Repositories;
+using Business.Abstract.Services.InternalServices;
 using Business.Concrete;
 using Infrastructure.Persistence;
 using Infrastructure.Persistence.Repositories;
@@ -10,6 +11,7 @@ builder.Services.AddDbContext<MiniShopCatalogContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddControllers();
 builder.Services.AddScoped<IProductService, ProductManager>();
+builder.Services.AddScoped<IProductDisplayQueries,ProductRepository>();
 builder.Services.AddScoped<IProductRepository,ProductRepository>();   
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

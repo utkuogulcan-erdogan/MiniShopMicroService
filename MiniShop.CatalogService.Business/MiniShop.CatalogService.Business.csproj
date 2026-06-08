@@ -11,5 +11,9 @@
       <ProjectReference Include="..\MiniShop.CatalogService.Domain\MiniShop.CatalogService.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Abstract\Services\ExternalServices\" />
+    </ItemGroup>
+
 </Project>
 

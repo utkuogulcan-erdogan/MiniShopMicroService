@@ -1,5 +1,4 @@
-using Business.Abstract;
-using Microsoft.AspNetCore.Http;
+using Business.Abstract.Services.InternalServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MiniShop.CatalogService.WebApi

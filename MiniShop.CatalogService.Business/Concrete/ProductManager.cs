@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Business.Abstract;
+﻿using Business.Abstract.Queries;
 using Business.Abstract.Repositories;
+using Business.Abstract.Services.InternalServices;
+using Business.DTO_s;
 using Domain.Entities;
 
 namespace Business.Concrete;
@@ -10,15 +9,17 @@ namespace Business.Concrete;
 public class ProductManager : IProductService
 {
     IProductRepository _productRepository;
+    private IProductDisplayQueries _productDisplayQueries;
 
-    public ProductManager(IProductRepository productRepository)
+    public ProductManager(IProductRepository productRepository, IProductDisplayQueries productDisplayQueries)
     {
         _productRepository = productRepository;
+        _productDisplayQueries = productDisplayQueries;
     }
 
-    public async Task<IEnumerable<Product>> GetAllProductsAsync()
+    public async Task<IEnumerable<ProductDisplayDto>> GetAllProductsAsync()
     {
-        return await _productRepository.GetAllAsync();
+        return await _productDisplayQueries.GetAllProductsAsync();
     }
 
     public async Task<Product> GetProductByIdAsync(Guid id)

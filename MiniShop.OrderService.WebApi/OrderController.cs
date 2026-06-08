@@ -1,7 +1,8 @@
 using Domain.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MiniShop.OrderService.Business.Abstract;
+using MiniShop.OrderService.Business.Abstract.Services.InternalServices;
+using MiniShop.OrderService.Business.DTO_s;
 
 namespace MiniShop.OrderService.WebApi
 {
@@ -17,15 +18,22 @@ namespace MiniShop.OrderService.WebApi
         }
 
         [HttpGet("orders")]
-        public async Task<IEnumerable<Order>> GetOrders()
+        public async Task<IActionResult> GetOrders()
         {
-            return await _orderService.GetAllOrdersAsync();
+            return Ok(await _orderService.GetAllOrdersAsync());
         }
 
         [HttpGet("orders/{id}")]
-        public async Task<Order> GetOrderById(Guid id)
+        public async Task<IActionResult> GetOrderById(Guid id)
         {
-            return await _orderService.GetOrderByIdAsync(id);
+            return Ok(await _orderService.GetOrderByIdAsync(id));
+        }
+
+        [HttpPost("orders")]
+        public async Task<IActionResult> CreateOrder(CreateOrderDto request)
+        {
+            await _orderService.CreateOrderAsync(request);
+            return Ok();
         }
     }
 }
