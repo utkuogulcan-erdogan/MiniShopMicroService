@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using MiniShop.OrderService.Business.Abstract.Services.ExternalServices;
 using MiniShop.OrderService.Business.DTO_s;
+using MiniShop.OrderService.Business.Exceptions;
 
 namespace MiniShop.OrderService.Infrastructure.Persistence.ExternalServices;
 
@@ -19,12 +20,9 @@ public class CatalogServiceClient : ICatalogServiceClient
         
         if (!response.IsSuccessStatusCode)
         {
-            throw new Exception($"Failed to retrieve product with ID {productId} from Catalog Service.");
+            throw new ExternalServiceException($"Failed to retrieve product which product id: {productId}, information from Catalog Service.");
         }
-        
         CatalogProductDto product = response.Content.ReadFromJsonAsync<CatalogProductDto>().Result;
-        
         return product;
-
     }
 }

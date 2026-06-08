@@ -25,4 +25,16 @@ public class ProductRepository : EfEntityRepositoryBase<Product, MiniShopCatalog
                 Stock = p.Stock
             }).ToListAsync();
     }
+
+    public async Task<ProductDisplayDto> GetProductByIdAsync(Guid id)
+    {
+        return await _context.Products.Where(p => p.Id == id).Select(
+            p => new ProductDisplayDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                Stock = p.Stock
+            }).FirstOrDefaultAsync();
+    }
 }

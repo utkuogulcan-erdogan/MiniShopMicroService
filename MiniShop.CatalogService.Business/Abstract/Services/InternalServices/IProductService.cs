@@ -9,5 +9,8 @@ namespace Business.Abstract.Services.InternalServices;
 public interface IProductService
 {
     Task <IEnumerable<ProductDisplayDto>> GetAllProductsAsync();
-    Task<Product> GetProductByIdAsync(Guid id);
+    Task<ProductDisplayDto> GetProductByIdAsync(Guid id);
+    Task CreateProductAsync(CreateProductDto createProductDto);
+    Task DeleteProductAsync(Guid id);
+    Task UpdateProductAsync(Guid id, UpdateProductDto updateProductDto);
 }

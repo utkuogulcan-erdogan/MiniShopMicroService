@@ -29,10 +29,17 @@ namespace MiniShop.OrderService.WebApi
             return Ok(await _orderService.GetOrderByIdAsync(id));
         }
 
-        [HttpPost("orders")]
+        [HttpPost]
         public async Task<IActionResult> CreateOrder(CreateOrderDto request)
         {
             await _orderService.CreateOrderAsync(request);
+            return Ok();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteOrder(Guid id)
+        {
+            await _orderService.DeleteOrderAsync(id);
             return Ok();
         }
     }

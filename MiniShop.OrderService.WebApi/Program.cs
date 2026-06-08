@@ -7,6 +7,7 @@ using MiniShop.OrderService.Business.Abstract.Services.ExternalServices;
 using MiniShop.OrderService.Business.Concrete;
 using MiniShop.OrderService.Infrastructure.Persistence;
 using MiniShop.OrderService.Infrastructure.Persistence.ExternalServices;
+using MiniShop.OrderService.WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<MiniShopOrderContext>(options =>
@@ -24,6 +25,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
+app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
 app.UseRouting();

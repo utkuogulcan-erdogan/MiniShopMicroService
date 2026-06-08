@@ -2,6 +2,7 @@
 using Business.Abstract.Repositories;
 using Business.Abstract.Services.InternalServices;
 using Business.DTO_s;
+using Business.Exceptions;
 using Domain.Entities;
 
 namespace Business.Concrete;
@@ -22,8 +23,56 @@ public class ProductManager : IProductService
         return await _productDisplayQueries.GetAllProductsAsync();
     }
 
-    public async Task<Product> GetProductByIdAsync(Guid id)
+    public async Task<ProductDisplayDto> GetProductByIdAsync(Guid id)
     {
-        return await _productRepository.GetByIdAsync(id);
+        return await _productDisplayQueries.GetProductByIdAsync(id);
+    }
+
+    public Task CreateProductAsync(CreateProductDto createProductDto)
+    {
+        if (string.IsNullOrWhiteSpace(createProductDto.Name))
+            throw new BadRequestException("Product name cannot be empty.");
+        if (createProductDto.Price <= 0)
+            throw new BadRequestException("Product price must be greater than zero.");
+        if (createProductDto.Stock < 0)
+            throw new BadRequestException("Product stock cannot be negative.");
+
+        var product = new Product
+        {
+            Name = createProductDto.Name,
+            Price = createProductDto.Price,
+            Stock = createProductDto.Stock
+        };
+        return _productRepository.CreateAsync(product);
+    }
+    
+    public async Task DeleteProductAsync(Guid id)
+    {
+        Product product = await _productRepository.GetByIdAsync(id);
+        if(product == null)
+            throw new NotFoundException("Product not found");
+        
+        await _productRepository.DeleteAsync(id);
+    }
+    
+    public async Task UpdateProductAsync(Guid id, UpdateProductDto updateProductDto)
+    {
+        if (updateProductDto.Price.HasValue && updateProductDto.Price.Value <= 0)
+            throw new BadRequestException("Product price must be greater than zero.");
+        if (updateProductDto.Stock.HasValue && updateProductDto.Stock.Value < 0)
+            throw new BadRequestException("Product stock cannot be negative.");
+
+        Product product = await _productRepository.GetByIdAsync(id);
+        if(product == null)
+            throw new NotFoundException("Product not found");
+        
+        if(!string.IsNullOrWhiteSpace(updateProductDto.Name))
+            product.Name = updateProductDto.Name;
+        if(updateProductDto.Price.HasValue)
+            product.Price = updateProductDto.Price.Value;
+        if(updateProductDto.Stock.HasValue)
+            product.Stock = updateProductDto.Stock.Value;
+        
+        await _productRepository.UpdateAsync(product);
     }
 } 

@@ -8,4 +8,6 @@ public interface IOrderService
     Task <IEnumerable<OrderDisplayDto>> GetAllOrdersAsync();
     Task<Order> GetOrderByIdAsync(Guid id);
     Task CreateOrderAsync(CreateOrderDto request);
+    Task DeleteOrderAsync(Guid id);
+        // Task UpdateOrderAsync(Guid id, UpdateOrderDto request);
 }
