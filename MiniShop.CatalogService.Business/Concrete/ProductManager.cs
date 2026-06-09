@@ -75,4 +75,15 @@ public class ProductManager : IProductService
         
         await _productRepository.UpdateAsync(product);
     }
+
+    public async Task DecreaseStockAsync(Guid productId, DecreaseProductStockDto decreaseProductStockDto)
+    {
+        Product product = await _productRepository.GetByIdAsync(productId);
+        if (product == null)
+            throw new NotFoundException("Product not found");
+        if (product.Stock < decreaseProductStockDto.Quantity)
+            throw new BadRequestException($"Not enough stock for product {product.Name}. Available: {product.Stock}, Requested: {decreaseProductStockDto.Quantity}");
+        product.Stock -= decreaseProductStockDto.Quantity;
+        await _productRepository.UpdateAsync(product);
+    }
 } 

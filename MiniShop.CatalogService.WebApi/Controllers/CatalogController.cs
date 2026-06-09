@@ -28,24 +28,31 @@ namespace MiniShop.CatalogService.WebApi
             return Ok(product);
         }
 
-        [HttpPost]
+        [HttpPost("product")]
         public async Task<IActionResult> CreateProductAsync(CreateProductDto createProductDto)
         {
             await _productService.CreateProductAsync(createProductDto);
             return Ok();
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("products/{id}")]
         public async Task<IActionResult> DeleteProductAsync(Guid id)
         {
             await _productService.DeleteProductAsync(id);
             return Ok();
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("products/{id}")]
         public async Task<IActionResult> UpdateProductAsync(Guid id, UpdateProductDto updateProductDto)
         {
             await _productService.UpdateProductAsync(id, updateProductDto);
+            return Ok();
+        }
+
+        [HttpPost("products/{productId}/decreaseStock")]
+        public async Task<IActionResult> DecreaseStockAsync(Guid productId, DecreaseProductStockDto decreaseProductStockDto)
+        {
+            await _productService.DecreaseStockAsync(productId, decreaseProductStockDto);
             return Ok();
         }
     }

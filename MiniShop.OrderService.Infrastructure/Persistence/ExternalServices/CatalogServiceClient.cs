@@ -25,4 +25,15 @@ public class CatalogServiceClient : ICatalogServiceClient
         CatalogProductDto product = response.Content.ReadFromJsonAsync<CatalogProductDto>().Result;
         return product;
     }
+
+    public async Task DecreaseStockAsync(Guid productId, int quantity)
+    {
+        var response = await _httpClient.PostAsJsonAsync($"api/Catalog/products/{productId}/decreaseStock", new { Quantity = quantity });
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new ExternalServiceException(
+                $"Failed to decrease stock for product which product id: {productId}, information from Catalog Service.");
+        }
+    }
 }

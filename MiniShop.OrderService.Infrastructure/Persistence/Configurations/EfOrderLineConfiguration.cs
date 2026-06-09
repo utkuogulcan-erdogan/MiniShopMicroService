@@ -11,6 +11,7 @@ public class EfOrderLineConfiguration : IEntityTypeConfiguration<OrderLine>
         builder.HasKey(ol => ol.Id);
         builder.Property(ol => ol.Id).ValueGeneratedOnAdd();
         builder.Property(ol => ol.ProductName).IsRequired();
+        builder.Property(ol=>ol.ProductId).IsRequired();
         builder.Property(ol => ol.Quantity).IsRequired();
         builder.Property(ol => ol.UnitPrice).IsRequired();
         builder.HasOne(ol=>ol.Order)

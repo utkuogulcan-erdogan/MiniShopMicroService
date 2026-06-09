@@ -52,15 +52,19 @@ public class OrderManager : IOrderService
             var product = await _catalogServiceClient.GetProductByIdAsync(orderItem.ProductId);
             if (product == null)
                 throw new NotFoundException("Product not found: " + orderItem.ProductId);
+            if(product.Stock < orderItem.Quantity)
+                throw new BadRequestException($"Not enough stock for product {product.Name}. Available: {product.Stock}, Requested: {orderItem.Quantity}");
+            
             
             var orderLine = new OrderLine
             {
                 Id = Guid.NewGuid(),
                 ProductName = product.Name,
+                ProductId = product.Id,
                 Quantity = orderItem.Quantity,
                 UnitPrice = product.Price
             };
-            
+            await _catalogServiceClient.DecreaseStockAsync(orderLine.ProductId, orderLine.Quantity);
             order.OrderLines.Add(orderLine);
         }
         

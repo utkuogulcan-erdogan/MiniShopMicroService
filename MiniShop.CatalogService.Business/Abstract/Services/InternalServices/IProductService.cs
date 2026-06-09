@@ -13,4 +13,5 @@ public interface IProductService
     Task CreateProductAsync(CreateProductDto createProductDto);
     Task DeleteProductAsync(Guid id);
     Task UpdateProductAsync(Guid id, UpdateProductDto updateProductDto);
+    Task DecreaseStockAsync(Guid productId, DecreaseProductStockDto decreaseProductStockDto);
 }

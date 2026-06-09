@@ -28,7 +28,7 @@ where TDbContext : DbContext
 
     public async Task<IEnumerable<TEntity>> GetAllAsync()
     {
-        return await Task.FromResult(_context.Set<TEntity>().AsEnumerable());
+        return await _context.Set<TEntity>().ToListAsync();
     }
 
     public async Task UpdateAsync(TEntity entity)
