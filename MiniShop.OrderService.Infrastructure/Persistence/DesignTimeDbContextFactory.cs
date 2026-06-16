@@ -8,7 +8,7 @@ public class DesignTimeDbContextFactory :  IDesignTimeDbContextFactory<MiniShopO
     public MiniShopOrderContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<MiniShopOrderContext>();
-        optionsBuilder.UseSqlServer("Server=A00181178;Database=MiniShopOrder;Trusted_Connection=true;TrustServerCertificate=True");
+        optionsBuilder.UseSqlServer("Server=localhost,1433;Database=MiniShopOrderDb;User Id=sa;Password=MiniShop_12345!;TrustServerCertificate=True;");
 
         return new MiniShopOrderContext(optionsBuilder.Options);
     }
