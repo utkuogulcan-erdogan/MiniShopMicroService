@@ -15,8 +15,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5062
+          "Host": "catalogservice",
+          "Port": 8080
         }
       ]
     },
@@ -32,8 +32,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5007
+          "Host": "orderservice",
+          "Port": 8080
         }
       ]
     }

@@ -1,0 +1,52 @@
+﻿services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: minishop-sqlserver
+    ports:
+      - "1433:1433"
+    environment:
+      SA_PASSWORD: "MiniShop_12345!"
+      ACCEPT_EULA: "Y"
+    volumes:
+      - minishop_sql_data:/var/opt/mssql
+  
+  catalogservice:
+    image: minishop-catalog-api:v2
+    container_name: minishop-catalog-api
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=MiniShopCatalogDb;User Id=sa;Password=MiniShop_12345!;TrustServerCertificate=True;"
+    depends_on:
+      - sqlserver
+
+  orderservice:
+    image: minishop-order-api:v2
+    container_name: minishop-order-api
+    ports:
+      - "5002:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=MiniShopOrderDb;User Id=sa;Password=MiniShop_12345!;TrustServerCertificate=True;"
+      ServiceUrls__CatalogService: "http://catalogservice:8080"
+    depends_on:
+      - sqlserver
+  
+  apigateway:
+    image: minishop-apigateway:latest
+    container_name: minishop-api-gateway
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+    depends_on:
+      - catalogservice
+      - orderservice
+
+volumes:
+  minishop_sql_data:
+      
+  
+    
+
