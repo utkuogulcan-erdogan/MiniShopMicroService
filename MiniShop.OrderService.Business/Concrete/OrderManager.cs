@@ -1,10 +1,12 @@
 using Business.Abstract.Repositories;
 using Domain.Entities;
+using MiniShop.OrderService.Business.Abstract.Messaging;
 using MiniShop.OrderService.Business.Abstract.Services.InternalServices;
 using MiniShop.OrderService.Business.Abstract.Queries;
 using MiniShop.OrderService.Business.Abstract.Services.ExternalServices;
 using MiniShop.OrderService.Business.DTO_s;
 using MiniShop.OrderService.Business.Exceptions;
+using MiniShop.OrderService.Contracts.IntegrationEvents;
 
 namespace MiniShop.OrderService.Business.Concrete;
 
@@ -13,12 +15,14 @@ public class OrderManager : IOrderService
     IOrderRepository _orderRepository;
     IOrderDisplayQueries _orderDisplayQueries;
     ICatalogServiceClient _catalogServiceClient;
+    IOrderEventPublisher _orderEventPublisher;
     
-    public OrderManager(IOrderRepository orderRepository, IOrderDisplayQueries orderDisplayQueries, ICatalogServiceClient catalogServiceClient)
+    public OrderManager(IOrderRepository orderRepository, IOrderDisplayQueries orderDisplayQueries, ICatalogServiceClient catalogServiceClient, IOrderEventPublisher orderEventPublisher)
     {
         _orderRepository = orderRepository;
         _orderDisplayQueries = orderDisplayQueries;
         _catalogServiceClient = catalogServiceClient;
+        _orderEventPublisher = orderEventPublisher;
     }
     
     public async Task<IEnumerable<OrderDisplayDto>> GetAllOrdersAsync()
@@ -68,6 +72,24 @@ public class OrderManager : IOrderService
             order.OrderLines.Add(orderLine);
         }
         
+        List<OrderCreatedEventItem> orderCreatedEventItemList = new List<OrderCreatedEventItem>();
+        foreach (var orderLine in order.OrderLines)
+        {
+            var orderCreatedEventItem = new OrderCreatedEventItem
+            {
+                ProductId = orderLine.ProductId,
+                ProductName = orderLine.ProductName,
+                Quantity = orderLine.Quantity
+            };
+            orderCreatedEventItemList.Add(orderCreatedEventItem);
+        }
+        OrderCreatedIntegrationEvent orderCreatedIntegrationEvent = new OrderCreatedIntegrationEvent
+        {
+            OrderCreatedEventItems = orderCreatedEventItemList,
+            message = "Order Created",
+        };
+
+        await _orderEventPublisher.PublishOrderCreatedAsync(orderCreatedIntegrationEvent);
         order.TotalPrice = order.OrderLines.Sum(ol => ol.Quantity * ol.UnitPrice);
 
         await _orderRepository.CreateAsync(order);

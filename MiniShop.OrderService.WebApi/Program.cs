@@ -1,6 +1,9 @@
 using Business.Abstract.Repositories;
+using Infrastructure.Messaging;
 using Infrastructure.Persistence.Repositories;
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
+using MiniShop.OrderService.Business.Abstract.Messaging;
 using MiniShop.OrderService.Business.Abstract.Services.InternalServices;
 using MiniShop.OrderService.Business.Abstract.Queries;
 using MiniShop.OrderService.Business.Abstract.Services.ExternalServices;
@@ -17,10 +20,24 @@ builder.Services.AddScoped<IOrderService, OrderManager>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderLineRepository, OrderLineRepository>();
 builder.Services.AddScoped<IOrderDisplayQueries, OrderRepository>();
+builder.Services.AddScoped<IOrderEventPublisher, MassTransitOrderEventPublisher>();
 builder.Services.AddHttpClient<ICatalogServiceClient, CatalogServiceClient>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["ServiceUrls:CatalogService"]);
 });
+
+builder.Services.AddMassTransit(conf =>
+{
+    conf.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host(new Uri(builder.Configuration.GetConnectionString("RabbitMQ")), h =>
+        {
+            h.Username("guest");
+            h.Password("guest");
+        });
+    });
+});
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var app = builder.Build();

@@ -11,6 +11,7 @@ COPY ["MiniShop.OrderService.WebApi/MiniShop.OrderService.WebApi.csproj", "MiniS
 COPY ["MiniShop.OrderService.Business/MiniShop.OrderService.Business.csproj", "MiniShop.OrderService.Business/"]
 COPY ["MiniShop.OrderService.Domain/MiniShop.OrderService.Domain.csproj", "MiniShop.OrderService.Domain/"]
 COPY ["MiniShop.OrderService.Infrastructure/MiniShop.OrderService.Infrastructure.csproj", "MiniShop.OrderService.Infrastructure/"]
+COPY ["MiniShop.OrderService.Contracts/MiniShop.OrderService.Contracts.csproj", "MiniShop.OrderService.Contracts/"]
 RUN dotnet restore "MiniShop.OrderService.WebApi/MiniShop.OrderService.WebApi.csproj"
 COPY . .
 WORKDIR "/src/MiniShop.OrderService.WebApi"
