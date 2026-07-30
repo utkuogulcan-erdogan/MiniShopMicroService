@@ -11,7 +11,6 @@ COPY ["MiniShop.CatalogService.WebApi/MiniShop.CatalogService.WebApi.csproj", "M
 COPY ["MiniShop.CatalogService.Infrastructure/MiniShop.CatalogService.Infrastructure.csproj", "MiniShop.CatalogService.Infrastructure/"]
 COPY ["MiniShop.CatalogService.Business/MiniShop.CatalogService.Business.csproj", "MiniShop.CatalogService.Business/"]
 COPY ["MiniShop.CatalogService.Domain/MiniShop.CatalogService.Domain.csproj", "MiniShop.CatalogService.Domain/"]
-COPY ["MiniShop.CatalogService.Contracts/MiniShop.CatalogService.Contracts.csproj", "MiniShop.CatalogService.Contracts/"]
 RUN dotnet restore "MiniShop.CatalogService.WebApi/MiniShop.CatalogService.WebApi.csproj"
 COPY . .
 WORKDIR "/src/MiniShop.CatalogService.WebApi"

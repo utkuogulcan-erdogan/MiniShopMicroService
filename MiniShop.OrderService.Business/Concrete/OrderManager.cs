@@ -1,4 +1,5 @@
 using Business.Abstract.Repositories;
+using Contracts.IntegrationEvents;
 using Domain.Entities;
 using MiniShop.OrderService.Business.Abstract.Messaging;
 using MiniShop.OrderService.Business.Abstract.Services.InternalServices;
@@ -6,7 +7,6 @@ using MiniShop.OrderService.Business.Abstract.Queries;
 using MiniShop.OrderService.Business.Abstract.Services.ExternalServices;
 using MiniShop.OrderService.Business.DTO_s;
 using MiniShop.OrderService.Business.Exceptions;
-using MiniShop.OrderService.Contracts.IntegrationEvents;
 
 namespace MiniShop.OrderService.Business.Concrete;
 

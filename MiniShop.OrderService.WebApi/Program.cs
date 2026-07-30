@@ -30,7 +30,7 @@ builder.Services.AddMassTransit(conf =>
 {
     conf.UsingRabbitMq((context, cfg) =>
     {
-        cfg.Host(new Uri(builder.Configuration.GetConnectionString("RabbitMQ")), h =>
+        cfg.Host(builder.Configuration.GetConnectionString("RabbitMQ"), "/", h =>
         {
             h.Username("guest");
             h.Password("guest");
@@ -42,6 +42,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
+await ApplyMigrationsAsync(app);
+
 app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
@@ -49,3 +51,28 @@ app.UseRouting();
 app.MapControllers();
 
 app.Run();
+
+static async Task ApplyMigrationsAsync(WebApplication app)
+{
+    const int maxAttempts = 10;
+
+    for (var attempt = 1; attempt <= maxAttempts; attempt++)
+    {
+        try
+        {
+            await using var scope = app.Services.CreateAsyncScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<MiniShopOrderContext>();
+            await dbContext.Database.MigrateAsync();
+            return;
+        }
+        catch (Exception exception) when (attempt < maxAttempts)
+        {
+            app.Logger.LogWarning(
+                exception,
+                "Database migration attempt {Attempt}/{MaxAttempts} failed. Retrying in 5 seconds...",
+                attempt,
+                maxAttempts);
+            await Task.Delay(TimeSpan.FromSeconds(5));
+        }
+    }
+}

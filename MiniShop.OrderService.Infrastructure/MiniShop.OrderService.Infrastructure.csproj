@@ -19,8 +19,8 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\Contracts\Contracts.csproj" />
       <ProjectReference Include="..\MiniShop.OrderService.Business\MiniShop.OrderService.Business.csproj" />
-      <ProjectReference Include="..\MiniShop.OrderService.Contracts\MiniShop.OrderService.Contracts.csproj" />
       <ProjectReference Include="..\MiniShop.OrderService.Domain\MiniShop.OrderService.Domain.csproj" />
     </ItemGroup>
 

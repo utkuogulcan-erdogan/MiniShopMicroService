@@ -1,4 +1,4 @@
-namespace MiniShop.OrderService.Contracts.IntegrationEvents;
+namespace Contracts.IntegrationEvents;
 
 public class OrderCreatedEventItem
 {

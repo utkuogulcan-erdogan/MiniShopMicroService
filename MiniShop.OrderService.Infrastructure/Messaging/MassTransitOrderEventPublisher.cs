@@ -1,7 +1,5 @@
 using MassTransit;
 using MiniShop.OrderService.Business.Abstract.Messaging;
-using MiniShop.OrderService.Business.DTO_s;
-using MiniShop.OrderService.Contracts.IntegrationEvents;
 
 namespace Infrastructure.Messaging;
 
@@ -13,8 +11,8 @@ public class MassTransitOrderEventPublisher : IOrderEventPublisher
     {
         _bus = bus;
     }
-    
-    public async Task PublishOrderCreatedAsync(OrderCreatedIntegrationEvent orderCreatedIntegrationEvent,
+
+    public async Task PublishOrderCreatedAsync(Contracts.IntegrationEvents.OrderCreatedIntegrationEvent orderCreatedIntegrationEvent,
         CancellationToken cancellationToken = default)
     {
         await _bus.Publish(orderCreatedIntegrationEvent, cancellationToken);

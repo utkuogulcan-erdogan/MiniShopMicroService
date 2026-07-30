@@ -9,9 +9,18 @@
       ACCEPT_EULA: "Y"
     volumes:
       - minishop_sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'MiniShop_12345!' -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
   
   catalogservice:
-    image: minishop-catalog-api:v3
+    build:
+      context: .
+      dockerfile: MiniShop.CatalogService.WebApi/Dockerfile
+    image: minishop-catalog-api:v6
     container_name: minishop-catalog-api
     ports:
       - "5001:8080"
@@ -20,11 +29,16 @@
       ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=MiniShopCatalogDb;User Id=sa;Password=MiniShop_12345!;TrustServerCertificate=True;"
       ConnectionStrings__RabbitMQ: "rabbitmq"
     depends_on:
-      - sqlserver
-      - rabbitmq
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
 
   orderservice:
-    image: minishop-order-api:v4
+    build:
+      context: .
+      dockerfile: MiniShop.OrderService.WebApi/Dockerfile
+    image: minishop-order-api:v7
     container_name: minishop-order-api
     ports:
       - "5002:8080"
@@ -34,8 +48,10 @@
       ConnectionStrings__RabbitMQ: "rabbitmq"
       ServiceUrls__CatalogService: "http://catalogservice:8080"
     depends_on:
-      - sqlserver
-      - rabbitmq
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
   
   apigateway:
     image: minishop-apigateway:latest
@@ -57,6 +73,12 @@
     environment:
       RABBITMQ_DEFAULT_USER: "guest"
       RABBITMQ_DEFAULT_PASS: "guest"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
 volumes:
   minishop_sql_data:

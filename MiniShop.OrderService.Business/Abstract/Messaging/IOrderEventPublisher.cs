@@ -1,4 +1,4 @@
-using MiniShop.OrderService.Contracts.IntegrationEvents;
+using Contracts.IntegrationEvents;
 
 namespace MiniShop.OrderService.Business.Abstract.Messaging;
 
