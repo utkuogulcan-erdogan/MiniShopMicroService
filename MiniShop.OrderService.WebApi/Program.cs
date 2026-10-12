@@ -28,6 +28,12 @@ builder.Services.AddHttpClient<ICatalogServiceClient, CatalogServiceClient>(clie
 
 builder.Services.AddMassTransit(conf =>
 {
+    conf.AddEntityFrameworkOutbox<MiniShopOrderContext>(options =>
+    {
+        options.UseSqlServer();
+        options.UseBusOutbox();
+    });
+
     conf.UsingRabbitMq((context, cfg) =>
     {
         cfg.Host(builder.Configuration.GetConnectionString("RabbitMQ"), "/", h =>

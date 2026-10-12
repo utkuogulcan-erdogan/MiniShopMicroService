@@ -68,11 +68,11 @@ public class OrderManager : IOrderService
                 Quantity = orderItem.Quantity,
                 UnitPrice = product.Price
             };
-            await _catalogServiceClient.DecreaseStockAsync(orderLine.ProductId, orderLine.Quantity);
             order.OrderLines.Add(orderLine);
         }
-        
+
         List<OrderCreatedEventItem> orderCreatedEventItemList = new List<OrderCreatedEventItem>();
+
         foreach (var orderLine in order.OrderLines)
         {
             var orderCreatedEventItem = new OrderCreatedEventItem
@@ -83,15 +83,16 @@ public class OrderManager : IOrderService
             };
             orderCreatedEventItemList.Add(orderCreatedEventItem);
         }
+
         OrderCreatedIntegrationEvent orderCreatedIntegrationEvent = new OrderCreatedIntegrationEvent
         {
+            OrderId = order.Id,
             OrderCreatedEventItems = orderCreatedEventItemList,
             message = "Order Created",
         };
 
-        await _orderEventPublisher.PublishOrderCreatedAsync(orderCreatedIntegrationEvent);
         order.TotalPrice = order.OrderLines.Sum(ol => ol.Quantity * ol.UnitPrice);
-
+        await _orderEventPublisher.PublishOrderCreatedAsync(orderCreatedIntegrationEvent);
         await _orderRepository.CreateAsync(order);
 
     }

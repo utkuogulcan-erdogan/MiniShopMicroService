@@ -1,4 +1,5 @@
 using Domain.Entities;
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
 namespace MiniShop.OrderService.Infrastructure.Persistence;
@@ -14,6 +15,9 @@ public class MiniShopOrderContext : DbContext
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MiniShopOrderContext).Assembly);
 
         base.OnModelCreating(modelBuilder);
+        modelBuilder.AddInboxStateEntity();
+        modelBuilder.AddOutboxMessageEntity();
+        modelBuilder.AddOutboxStateEntity();
     }
     
     public DbSet<Order> Orders { get; set; }

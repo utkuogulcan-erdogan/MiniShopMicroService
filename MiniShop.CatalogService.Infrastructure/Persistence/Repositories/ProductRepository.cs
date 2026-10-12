@@ -37,4 +37,15 @@ public class ProductRepository : EfEntityRepositoryBase<Product, MiniShopCatalog
                 Stock = p.Stock
             }).FirstOrDefaultAsync();
     }
+
+    public async Task<IEnumerable<Product>> GetProductsByIdsAsync(IEnumerable<Guid> ids)
+    {
+        return await _context.Products.Where(p => ids.Contains(p.Id)).ToListAsync();
+    }
+
+    public async Task UpdateRangeAsync(IEnumerable<Product> products)
+    {
+        _context.Products.UpdateRange(products);
+        await _context.SaveChangesAsync();
+    }
 }

@@ -3,6 +3,7 @@ using Business.Abstract.Repositories;
 using Business.Abstract.Services.InternalServices;
 using Business.DTO_s;
 using Business.Exceptions;
+using Contracts.IntegrationEvents;
 using Domain.Entities;
 
 namespace Business.Concrete;
@@ -45,7 +46,7 @@ public class ProductManager : IProductService
         };
         return _productRepository.CreateAsync(product);
     }
-    
+
     public async Task DeleteProductAsync(Guid id)
     {
         Product product = await _productRepository.GetByIdAsync(id);
@@ -54,7 +55,7 @@ public class ProductManager : IProductService
         
         await _productRepository.DeleteAsync(id);
     }
-    
+
     public async Task UpdateProductAsync(Guid id, UpdateProductDto updateProductDto)
     {
         if (updateProductDto.Price.HasValue && updateProductDto.Price.Value <= 0)
@@ -86,4 +87,32 @@ public class ProductManager : IProductService
         product.Stock -= decreaseProductStockDto.Quantity;
         await _productRepository.UpdateAsync(product);
     }
-} 
+
+    public async Task DecreaseStockForOrderAsync(OrderCreatedIntegrationEvent orderCreatedIntegrationEvent)
+    {
+        var requestedProducts = orderCreatedIntegrationEvent
+            .OrderCreatedEventItems
+            .GroupBy(product => product.ProductId)
+            .ToDictionary(
+                group => group.Key,
+                group => group.Sum(product => product.Quantity)
+            );
+
+        var products = await _productRepository.GetProductsByIdsAsync(requestedProducts.Keys);
+        var productsById = products.ToDictionary(product => product.Id);
+
+        foreach (var requestedProduct in requestedProducts)
+        {
+            if (!productsById.TryGetValue(requestedProduct.Key, out var product))
+                throw new NotFoundException($"Product not found: {requestedProduct.Key}");
+
+            if (product.Stock < requestedProduct.Value)
+                throw new BadRequestException($"Not enough stock for product {product.Name}. Available: {product.Stock}, Requested: {requestedProduct.Value}");
+        }
+
+        foreach (var requestedProduct in requestedProducts)
+            productsById[requestedProduct.Key].Stock -= requestedProduct.Value;
+
+        await _productRepository.UpdateRangeAsync(productsById.Values);
+    }
+}

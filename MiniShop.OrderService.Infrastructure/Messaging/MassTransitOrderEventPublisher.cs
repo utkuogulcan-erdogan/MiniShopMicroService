@@ -5,16 +5,16 @@ namespace Infrastructure.Messaging;
 
 public class MassTransitOrderEventPublisher : IOrderEventPublisher
 {
-    private readonly IBus _bus;
-    
-    public MassTransitOrderEventPublisher(IBus bus)
+    private readonly IPublishEndpoint _publishEndpoint;
+
+    public MassTransitOrderEventPublisher(IPublishEndpoint publishEndpoint)
     {
-        _bus = bus;
+        _publishEndpoint = publishEndpoint;
     }
 
     public async Task PublishOrderCreatedAsync(Contracts.IntegrationEvents.OrderCreatedIntegrationEvent orderCreatedIntegrationEvent,
         CancellationToken cancellationToken = default)
     {
-        await _bus.Publish(orderCreatedIntegrationEvent, cancellationToken);
+        await _publishEndpoint.Publish(orderCreatedIntegrationEvent, cancellationToken);
     }
 }
