@@ -105,4 +105,14 @@ public class OrderManager : IOrderService
         
         await _orderRepository.DeleteAsync(id);
     }
+
+    public async Task UpdateOrderAsync(UpdateOrderDto request)
+    {
+        Order order = await _orderRepository.GetByIdAsync(request.OrderId);
+        if(order == null)
+            throw new NotFoundException("Order not found");
+
+        order.OrderStatus = request.Status;
+        await _orderRepository.UpdateAsync(order);
+    }
 }

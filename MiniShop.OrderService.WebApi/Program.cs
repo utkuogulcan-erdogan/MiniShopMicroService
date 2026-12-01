@@ -28,6 +28,9 @@ builder.Services.AddHttpClient<ICatalogServiceClient, CatalogServiceClient>(clie
 
 builder.Services.AddMassTransit(conf =>
 {
+
+    conf.AddConsumer<OrderStockResultConsumer>();
+
     conf.AddEntityFrameworkOutbox<MiniShopOrderContext>(options =>
     {
         options.UseSqlServer();
@@ -41,6 +44,16 @@ builder.Services.AddMassTransit(conf =>
             h.Username("guest");
             h.Password("guest");
         });
+
+        cfg.ReceiveEndpoint("order-stock-result-queue", endpoint =>
+        {
+            endpoint.UseEntityFrameworkOutbox<MiniShopOrderContext>(
+                context);
+
+            endpoint.ConfigureConsumer<OrderStockResultConsumer>(
+                context);
+        });
+
     });
 });
 

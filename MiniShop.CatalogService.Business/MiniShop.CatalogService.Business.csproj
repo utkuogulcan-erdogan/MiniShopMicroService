@@ -13,7 +13,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Abstract\Messaging\" />
       <Folder Include="Abstract\Services\ExternalServices\" />
     </ItemGroup>
 

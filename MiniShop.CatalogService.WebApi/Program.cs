@@ -1,3 +1,4 @@
+using Business.Abstract.Messaging;
 using Business.Abstract.Queries;
 using Business.Abstract.Repositories;
 using Business.Abstract.Services.InternalServices;
@@ -16,14 +17,22 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<IProductService, ProductManager>();
 builder.Services.AddScoped<IProductDisplayQueries, ProductRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IStockEventPublisher, MassTransitStockEventPublisher>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddMassTransit(x =>
+builder.Services.AddMassTransit(conf =>
 {
-    x.AddConsumer<OrderCreatedEventConsumer>();
+    conf.AddConsumer<OrderCreatedEventConsumer>();
 
-    x.UsingRabbitMq((context, cfg) =>
+    conf.AddEntityFrameworkOutbox<MiniShopCatalogContext>(options =>
     {
+        options.UseSqlServer();
+        options.UseBusOutbox();
+    });
+
+    conf.UsingRabbitMq((context, cfg) =>
+    {
+
         cfg.Host(
             builder.Configuration.GetConnectionString("RabbitMQ"),
             "/",
@@ -36,6 +45,8 @@ builder.Services.AddMassTransit(x =>
         cfg.ReceiveEndpoint("order-created-queue", endpoint =>
         {
             endpoint.ConfigureConsumer<OrderCreatedEventConsumer>(context);
+            endpoint.UseEntityFrameworkOutbox<MiniShopCatalogContext>(
+                context);
         });
     });
 });

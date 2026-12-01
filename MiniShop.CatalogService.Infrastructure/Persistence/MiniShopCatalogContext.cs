@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence;
@@ -14,6 +15,10 @@ public class MiniShopCatalogContext : DbContext
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MiniShopCatalogContext).Assembly);
 
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.AddInboxStateEntity();
+        modelBuilder.AddOutboxMessageEntity();
+        modelBuilder.AddOutboxStateEntity();
     }
     
     public DbSet<Product> Products { get; set; }

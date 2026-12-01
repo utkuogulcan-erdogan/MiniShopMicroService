@@ -1,4 +1,5 @@
-﻿using Business.Abstract.Queries;
+﻿using Business.Abstract.Messaging;
+using Business.Abstract.Queries;
 using Business.Abstract.Repositories;
 using Business.Abstract.Services.InternalServices;
 using Business.DTO_s;
@@ -11,12 +12,14 @@ namespace Business.Concrete;
 public class ProductManager : IProductService
 {
     IProductRepository _productRepository;
+    IStockEventPublisher _stockEventPublisher;
     private IProductDisplayQueries _productDisplayQueries;
 
-    public ProductManager(IProductRepository productRepository, IProductDisplayQueries productDisplayQueries)
+    public ProductManager(IProductRepository productRepository, IProductDisplayQueries productDisplayQueries, IStockEventPublisher stockEventPublisher)
     {
         _productRepository = productRepository;
         _productDisplayQueries = productDisplayQueries;
+        _stockEventPublisher = stockEventPublisher;
     }
 
     public async Task<IEnumerable<ProductDisplayDto>> GetAllProductsAsync()
@@ -29,7 +32,7 @@ public class ProductManager : IProductService
         return await _productDisplayQueries.GetProductByIdAsync(id);
     }
 
-    public Task CreateProductAsync(CreateProductDto createProductDto)
+    public async Task CreateProductAsync(CreateProductDto createProductDto)
     {
         if (string.IsNullOrWhiteSpace(createProductDto.Name))
             throw new BadRequestException("Product name cannot be empty.");
@@ -44,7 +47,8 @@ public class ProductManager : IProductService
             Price = createProductDto.Price,
             Stock = createProductDto.Stock
         };
-        return _productRepository.CreateAsync(product);
+
+        await _productRepository.CreateAsync(product);
     }
 
     public async Task DeleteProductAsync(Guid id)
@@ -104,15 +108,38 @@ public class ProductManager : IProductService
         foreach (var requestedProduct in requestedProducts)
         {
             if (!productsById.TryGetValue(requestedProduct.Key, out var product))
-                throw new NotFoundException($"Product not found: {requestedProduct.Key}");
+            {
+                // throw new NotFoundException($"Product not found: {requestedProduct.Key}");
+                StockDecreaseFailedIntegrationEvent stockDecreaseFailedIntegrationEvent = new StockDecreaseFailedIntegrationEvent
+                {
+                    OrderId = orderCreatedIntegrationEvent.OrderId,
+                    Reason = $"Product not found: {requestedProduct.Key}"
+                };
+                await _stockEventPublisher.DecreaseStockForOrderFailedAsync(stockDecreaseFailedIntegrationEvent);
+                return;
+            }
+
 
             if (product.Stock < requestedProduct.Value)
-                throw new BadRequestException($"Not enough stock for product {product.Name}. Available: {product.Stock}, Requested: {requestedProduct.Value}");
+            {
+                // throw new BadRequestException($"Not enough stock for product {product.Name}. Available: {product.Stock}, Requested: {requestedProduct.Value}");
+                StockDecreaseFailedIntegrationEvent stockDecreaseFailedIntegrationEvent = new StockDecreaseFailedIntegrationEvent
+                {
+                    OrderId = orderCreatedIntegrationEvent.OrderId,
+                    Reason = $"Not enough stock for product {product.Name}. Available: {product.Stock}, Requested: {requestedProduct.Value}"
+                };
+                await _stockEventPublisher.DecreaseStockForOrderFailedAsync(stockDecreaseFailedIntegrationEvent);
+                return;
+            }
         }
 
         foreach (var requestedProduct in requestedProducts)
             productsById[requestedProduct.Key].Stock -= requestedProduct.Value;
 
         await _productRepository.UpdateRangeAsync(productsById.Values);
+        await _stockEventPublisher.DecreaseStockForOrderAsync(new StockDecreasedIntegrationEvent
+        {
+            OrderId = orderCreatedIntegrationEvent.OrderId,
+        });
     }
 }
